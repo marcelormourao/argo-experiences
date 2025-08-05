@@ -1,0 +1,4 @@
+apiVersion: v2
+name: simple-rest-api
+version: 0.1.0
+description: A simple REST API Helm chart

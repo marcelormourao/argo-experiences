@@ -1,0 +1,25 @@
+# kind-cluster.yaml
+# KIND cluster configuration with one control-plane and one worker node
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            system-reserved: cpu=2000m,memory=2048Mi
+            kube-reserved: cpu=1000m,memory=1024Mi
+    extraMounts: []
+    extraPortMappings: []
+  - role: worker
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            system-reserved: cpu=2000m,memory=2048Mi
+            kube-reserved: cpu=1000m,memory=1024Mi
+    extraMounts: []
+    extraPortMappings: []
